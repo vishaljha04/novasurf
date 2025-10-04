@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+
+
+.tabbar {
+  display: flex;              /* horizontal layout */
+  overflow-x: auto;           /* allow horizontal scroll */
+  overflow-y: hidden;         /* hide vertical scroll */
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* IE 10+ */
+}
+
+.tabbar::-webkit-scrollbar {
+  display: none;              /* Chrome, Safari, Edge */
+}
