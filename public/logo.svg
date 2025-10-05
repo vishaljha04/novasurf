@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#6fe0ff"/>
+      <stop offset="60%" stop-color="#2fb8ff"/>
+      <stop offset="100%" stop-color="#0077d9"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#a7ecff"/>
+      <stop offset="60%" stop-color="#4fc7ff"/>
+      <stop offset="100%" stop-color="#0780d1"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#3ec0ff"/>
+      <stop offset="100%" stop-color="#0b86d6"/>
+    </linearGradient>
+    <!-- Soft inner shadow as subtle overlay (low opacity) -->
+    <radialGradient id="shadow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Transparent background intentionally omitted -->
+
+  <!-- Main circular boundary (invisible, used for alignment) -->
+  <!-- Outer crescent / arc -->
+  <g transform="translate(0,0)">
+    <path d="M512 96
+             C360 96, 232 208, 232 360
+             C232 600, 440 792, 760 792
+             C760 600, 704 400, 512 312
+             C420 276, 620 160, 512 96 Z"
+          fill="url(#g1)" />
+
+    <!-- Middle wave layer -->
+    <path d="M512 192
+             C420 192, 360 260, 360 340
+             C360 460, 500 540, 680 540
+             C620 420, 600 310, 512 260
+             C480 246, 520 200, 512 192 Z"
+          fill="url(#g2)" />
+
+    <!-- Inner wave / curl -->
+    <path d="M512 360
+             C480 340, 440 360, 420 400
+             C420 460, 520 520, 620 520
+             C580 460, 560 400, 512 360 Z"
+          fill="url(#g3)" />
+
+    <!-- Small crest circle to hint 'sun' or 'nova' inside wave -->
+    <circle cx="660" cy="300" r="64" fill="#9fe8ff" opacity="0.95"/>
+
+    <!-- subtle inner shadow -->
+    <ellipse cx="512" cy="420" rx="360" ry="260" fill="url(#shadow)" opacity="0.18" />
+
+    <!-- crisp outline (optional small stroke for icon clarity on light/dark) -->
+    <path d="M512 96
+             C360 96, 232 208, 232 360
+             C232 600, 440 792, 760 792
+             C760 600, 704 400, 512 312
+             C420 276, 620 160, 512 96 Z"
+          fill="none" stroke="#000000" stroke-opacity="0.03" stroke-width="6" />
+
+  </g>
+</svg>
