@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Settings,
   History,
@@ -8,8 +8,10 @@ import {
   LogOut,
   X,
   Bookmark,
+  AppWindow,
+  Laptop,
 } from "lucide-react";
-
+import ThemeCustomizer from "./ThemeCutomizer";
 const ControlModal = ({
   setShowCustomModal,
   showCustomModal,
@@ -20,6 +22,7 @@ const ControlModal = ({
   onThemes,
   onExit,
 }) => {
+  const [openTheme, setOpenTheme] = useState(false);
   return (
     <div className="fixed top-10 right-0 z-50">
       {/* Background overlay (click to close) */}
@@ -31,7 +34,7 @@ const ControlModal = ({
       ></div>
 
       {/* Modal */}
-      <div className="absolute top-0 right-0 bg-[#2a2a2a] text-gray-200 rounded-xl shadow-2xl w-56 overflow-hidden animate-fadeIn">
+      <div className="absolute top-0 right-0 bg-[#2a2a2a] text-gray-200 rounded-xl shadow-2xl w-56  animate-fadeIn">
         <div className="flex justify-between items-center px-3 py-2 border-b border-gray-700">
           <div className="bg-blue-100 rounded-2xl px-2 text-black pb-1 hover:bg-blue-300 hover:text-white">
             <span className="text-sm font-medium ">Customize and Control</span>
@@ -53,6 +56,11 @@ const ControlModal = ({
             onClick={onNewTab}
           />
           <MenuItem
+            icon={<AppWindow size={16} />}
+            label="New Window"
+            onClick={onNewTab}
+          />
+          <MenuItem
             icon={<History size={16} />}
             label="History"
             onClick={onHistory}
@@ -70,6 +78,14 @@ const ControlModal = ({
           <MenuItem
             icon={<Palette size={16} />}
             label="Themes"
+            onClick={() => setOpenTheme(!openTheme)}
+          />
+          <div className="absolute top-58 right-56">
+            {openTheme && <ThemeCustomizer />}
+          </div>
+          <MenuItem
+            icon={<Laptop size={16} />}
+            label="Screenshot"
             onClick={onThemes}
           />
           <MenuItem

@@ -4,12 +4,13 @@ import {
   ArrowRight,
   Bookmark,
   BookmarkCheck,
-  BookMarked,
   EllipsisIcon,
-  EllipsisVertical,
+  ExternalLink,
   Home,
   Moon,
-  RotateCcw,
+  RotateCw,
+  Shell,
+  ShipWheel,
   Sun,
 } from "lucide-react";
 import AddressBar from "./BrowserHeader/AddressBar";
@@ -20,10 +21,18 @@ export default function BrowserHeader() {
   const [night, setNight] = useState(true);
   const [showCustomModal, setShowCustomModal] = useState(false);
   const [bookmark, setBookmark] = useState(false);
+  const [isReloading, setIsReloading] = useState(false);
   const handleGo = () => {
     Electron.electronAPI.loadURL(url);
   };
-
+  const handleReload = () => {
+    if (isReloading) return;
+    setIsReloading(true);
+    setTimeout(() => {
+      setIsReloading(false);
+      window.location.reload(); // custom reload for UI
+    }, 1000);
+  };
   return (
     <header className="flex items-center justify-between gap-3 p-2 bg-[#2e2e2e] shadow-md">
       <div className=" items-center justify-between gap-2 hidden md:flex lg:flex">
@@ -41,10 +50,17 @@ export default function BrowserHeader() {
         </button>
         <button
           title="Reload"
-          className="p-2 hover:bg-[#1e1e1e] rounded-full transition ease-in"
+          onClick={handleReload}
+          className="p-2 hover:bg-[#1e1e1e] rounded-full transition ease-in text-gray-300 hover:text-white"
         >
-          <RotateCcw size={16} />
+          <RotateCw
+            size={16}
+            className={`transition-transform duration-700 ${
+              isReloading ? "animate-spin" : ""
+            }`}
+          />
         </button>
+
         <button
           title="Home"
           className="p-2 hover:bg-[#1e1e1e] rounded-full transition ease-in"
@@ -58,16 +74,24 @@ export default function BrowserHeader() {
       <div className="flex items-center justify-center gap-2">
         <div className=" items-center justify-center gap-2 hidden md:flex lg:flex">
           <button
-            onClick={() => setBookmark(!bookmark)}
-            className="p-2 hover:bg-[#1e1e1e] rounded-full transition ease-in text-gray-300 hover:text-white"
-            title={bookmark ? "Remove Bookmark" : "Add Bookmark"}
+            title="Surf Mode"
+            className="p-1.5 hover:bg-[#1e1e1e] rounded-full transition ease-in "
           >
-            {bookmark ? (
-              <BookmarkCheck size={18} strokeWidth={1.8} />
-            ) : (
-              <Bookmark size={18} strokeWidth={1.8} />
-            )}
+            <ShipWheel color="#2b7fff" size={19} />
           </button>
+          {false && (
+            <button
+              onClick={() => setBookmark(!bookmark)}
+              className="p-2 hover:bg-[#1e1e1e] rounded-full transition ease-in text-gray-300 hover:text-white"
+              title={bookmark ? "Remove Bookmark" : "Add Bookmark"}
+            >
+              {bookmark ? (
+                <BookmarkCheck size={18} strokeWidth={1.8} />
+              ) : (
+                <Bookmark size={18} strokeWidth={1.8} />
+              )}
+            </button>
+          )}
           <button
             title={night ? "Night Mode" : "Light Mode"}
             onClick={() => {

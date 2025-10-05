@@ -12,7 +12,7 @@ export default function TabBar({ tabs, activeTab, onSelect, onClose, onNew }) {
 
   return (
     <div className="flex items-center bg-[#1e1e1e] h-9 px-2 select-none overflow-hidden">
-      <div className="flex-1 flex items-center overflow-x-auto tabbar">
+      <div className="flex-1 flex items-center overflow-x-auto tabbar gap-1">
         {tabs.map((tab, i) => (
           <div
             key={i}
@@ -59,15 +59,15 @@ export default function TabBar({ tabs, activeTab, onSelect, onClose, onNew }) {
             </button>
           </div>
         ))}
-      </div>
 
-      <button
-        title="New Tab"
-        onClick={onNew}
-        className="ml-2 p-2 text-gray-400 hover:text-white hover:bg-black/10 rounded-full transition-colors"
-      >
-        <Plus size={16} />
-      </button>
+        <button
+          title="New Tab"
+          onClick={onNew}
+          className=" p-2 text-gray-400 hover:text-white hover:bg-black/10 rounded-full transition-colors"
+        >
+          <Plus size={16} />
+        </button>
+      </div>
     </div>
   );
 }
