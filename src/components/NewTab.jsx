@@ -4,65 +4,30 @@ export default function NewTab({ onSearch }) {
   const [query, setQuery] = React.useState("");
   const [time, setTime] = React.useState(new Date());
 
+  // === centralized color scheme (easy theming) ===
+  const theme = {
+    background: "from-slate-900 via-slate-950 to-black",
+    card: "bg-white/5 backdrop-blur-xl border border-white/10",
+    accent: "from-blue-500 to-purple-500",
+    textPrimary: "text-white",
+    textSecondary: "text-gray-400",
+  };
+
+  // === live clock ===
   React.useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (query.trim()) onSearch(query);
-  };
+  const formatTime = () =>
+    time.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
-  const handleKeyPress = (e) => {
-    if (e.key === "Enter") {
-      handleSubmit(e);
-    }
-  };
-
-  const quickLinks = [
-    {
-      name: "YouTube",
-      url: "https://youtube.com",
-      icon: "▶",
-      gradient: "from-red-500 to-red-600",
-    },
-    {
-      name: "GitHub",
-      url: "https://github.com",
-      icon: "⚡",
-      gradient: "from-gray-600 to-gray-700",
-    },
-    {
-      name: "Reddit",
-      url: "https://reddit.com",
-      icon: "R",
-      gradient: "from-orange-500 to-orange-600",
-    },
-    {
-      name: "X",
-      url: "https://x.com",
-      icon: "𝕏",
-      gradient: "from-blue-500 to-blue-600",
-    },
-  ];
-
-  const formatTime = () => {
-    return time.toLocaleTimeString("en-IN", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    });
-  };
-
-  const formatDate = () => {
-    return time.toLocaleDateString("en-IN", {
-      weekday: "long",
-      year: "numeric",
+  const formatDate = () =>
+    time.toLocaleDateString([], {
+      weekday: "short",
       month: "long",
       day: "numeric",
     });
-  };
 
   const getGreeting = () => {
     const hour = time.getHours();
@@ -72,79 +37,72 @@ export default function NewTab({ onSearch }) {
     return "Good Night";
   };
 
-  return (
-    <div className="relative flex flex-col items-center justify-center w-full min-h-screen bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-950 text-white overflow-hidden px-4">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
-        <div
-          className="absolute top-40 right-10 w-72 h-72 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"
-          style={{ animationDelay: "2s" }}
-        ></div>
-        <div
-          className="absolute -bottom-20 left-1/3 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"
-          style={{ animationDelay: "4s" }}
-        ></div>
-      </div>
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (query.trim()) onSearch(query);
+  };
 
-      {/* Main Content */}
-      <div className="relative z-10 flex flex-col items-center w-full max-w-4xl">
-        {/* Time & Greeting */}
-        <div className="text-center mb-8 transition-opacity duration-1000 opacity-100">
-          <h1 className="text-5xl sm:text-7xl font-bold mb-2 bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 bg-clip-text text-transparent animate-pulse">
+  const quickLinks = [
+    { name: "YouTube", url: "https://youtube.com", icon: "▶" },
+    { name: "GitHub", url: "https://github.com", icon: "⚡" },
+    { name: "Reddit", url: "https://reddit.com", icon: "R" },
+    { name: "X", url: "https://x.com", icon: "𝕏" },
+  ];
+
+  return (
+    <div
+      className={`min-h-screen w-full flex flex-col items-center justify-center bg-gradient-to-br ${theme.background} ${theme.textPrimary} px-4 transition-colors`}
+    >
+      {/* ———Content Wrapper——— */}
+      <div className="flex flex-col items-center space-y-12 w-full max-w-4xl">
+        {/* Clock and Greeting */}
+        <div className="text-center space-y-2">
+          <h1 className="text-6xl font-semibold bg-gradient-to-r from-blue-400 to-purple-400 text-transparent bg-clip-text">
             {formatTime()}
           </h1>
-          <p className="text-lg sm:text-xl text-purple-200 font-light mb-1">
-            {getGreeting()}
-          </p>
-          <p className="text-sm text-purple-300 opacity-70">{formatDate()}</p>
+          <p className="text-lg font-light">{getGreeting()}</p>
+          <p className={`text-sm ${theme.textSecondary}`}>{formatDate()}</p>
         </div>
 
-        {/* Search Box */}
-        <div className="w-full max-w-2xl mb-16 group">
-          <div className="relative">
-            <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full blur opacity-30 group-hover:opacity-50 transition duration-300"></div>
-            <div className="relative flex bg-slate-900 bg-opacity-50 backdrop-blur-xl rounded-full border border-purple-500 border-opacity-30 overflow-hidden shadow-2xl">
-              <input
-                type="text"
-                placeholder="Search the web or enter URL..."
-                className="flex-1 bg-transparent px-5 py-3 sm:py-3 text-white placeholder-purple-300 placeholder-opacity-50 focus:outline-none text-base sm:text-lg"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyPress={handleKeyPress}
-              />
-              <button
-                onClick={handleSubmit}
-                className="px-6 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold transition-all duration-300 transform hover:scale-105"
-              >
-                →
-              </button>
-            </div>
-          </div>
-        </div>
+        {/* Search bar */}
+        <form
+          onSubmit={handleSubmit}
+          className={`w-full max-w-xl rounded-full flex items-center overflow-hidden ${theme.card} transition duration-300 hover:border-white/20`}
+        >
+          <input
+            type="text"
+            placeholder="Search or enter address"
+            className="flex-1 px-6 py-3 bg-transparent text-white placeholder-gray-400 outline-none"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <button
+            type="submit"
+            className="px-6 py-3 font-semibold bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white transition-all duration-300"
+          >
+            →
+          </button>
+        </form>
 
-        {/* Quick Links */}
-        <div className="flex flex-wrap justify-center gap-8">
+        {/* Quick links */}
+        <div className="flex flex-wrap justify-center gap-8 mt-4">
           {quickLinks.map((link) => (
-            <button
+            <a
               key={link.url}
-              onClick={() => onSearch(link.url)}
-              className="group flex flex-col items-center transition-all duration-300 transform hover:-translate-y-2"
+              href={link.url}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex flex-col items-center space-y-2"
             >
-              <div className="relative">
-                <div
-                  className={`absolute -inset-1 bg-gradient-to-r ${link.gradient} rounded-2xl blur opacity-50 group-hover:opacity-100 transition duration-300`}
-                ></div>
-                <div
-                  className={`relative w-15 h-15 sm:w-15 sm:h-15 bg-gradient-to-br ${link.gradient} rounded-2xl flex items-center justify-center text-2xl sm:text-3xl font-bold text-white shadow-xl transform group-hover:scale-110 transition-all duration-300`}
-                >
-                  {link.icon}
-                </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 text-2xl shadow-md transition-all group-hover:scale-110 group-hover:shadow-lg">
+                {link.icon}
               </div>
-              <span className="mt-3 text-sm sm:text-base font-medium text-purple-200 group-hover:text-white transition-colors">
+              <span
+                className={`text-sm ${theme.textSecondary} group-hover:text-white`}
+              >
                 {link.name}
               </span>
-            </button>
+            </a>
           ))}
         </div>
       </div>

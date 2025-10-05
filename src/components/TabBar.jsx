@@ -48,15 +48,17 @@ export default function TabBar({ tabs, activeTab, onSelect, onClose, onNew }) {
               {tab.title}
             </span>
 
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onClose(i);
-              }}
-              className="ml-2 text-gray-500 hover:text-white opacity-0 group-hover:opacity-100 transition-opacity"
-            >
-              <X size={12} />
-            </button>
+            {tabs.length > 1 && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onClose(i);
+                }}
+                className="ml-2 text-gray-500 hover:text-white opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <X size={12} />
+              </button>
+            )}
           </div>
         ))}
 

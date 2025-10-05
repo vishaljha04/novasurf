@@ -97,9 +97,9 @@ export default function BrowserHeader() {
             onClick={() => {
               setNight(!night);
             }}
-            className="p-2 hover:bg-[#1e1e1e] rounded-full transition ease-in"
+            className="p-2 hover:bg-[#1e1e1e] rounded-full transition-all "
           >
-            {night ? <Moon size={15} /> : <Sun size={15} />}
+            {night ? <Moon size={16} /> : <Sun size={16} color="#ffb900" />}
           </button>
         </div>
         <button
