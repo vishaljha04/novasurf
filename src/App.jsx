@@ -4,17 +4,19 @@ import WebView from "./components/WebView";
 import TabBar from "./components/TabBar";
 import { useState } from "react";
 import NewTab from "./components/NewTab";
+import './Theme.css';
 const App = () => {
   const [tabs, setTabs] = useState([{ title: "New Tab", url: "about:blank" }]);
   const [activeTab, setActiveTab] = useState(0);
   const handleSearch = (query) => {
-    if (!query.startsWith("http")) {
-      window.electronAPI.loadURL(
-        `https://www.google.com/search?q=${encodeURIComponent(query)}`
-      );
-    } else {
-      window.electronAPI.loadURL(query);
-    }
+    const url = query.startsWith("http")
+      ? query
+      : `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+    setTabs((prev) => {
+      const copy = [...prev];
+      copy[activeTab] = { ...copy[activeTab], url };
+      return copy;
+    });
   };
   const handleNew = () =>
     setTabs([...tabs, { title: "New Tab", url: "about:blank" }]);
@@ -25,7 +27,7 @@ const App = () => {
   };
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#2e2e2e] text-white">
+    <div className="h-screen w-screen flex flex-col  text-white overflow-hidden">
       <TabBar
         tabs={tabs}
         activeTab={activeTab}
@@ -36,7 +38,7 @@ const App = () => {
       <div>
         <BrowserHeader />
       </div>
-
+      {console.log("wow staretd", tabs[activeTab]?.url)}
       <div className="flex-1 bg-[#1e1e1e] flex items-center justify-center text-gray-500 overflow-hidden">
         {tabs[activeTab]?.url === "about:blank" ? (
           <NewTab onSearch={handleSearch} />

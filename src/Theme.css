@@ -1,0 +1,36 @@
+.bg-primary    { background-color: var(--color-primary) !important; }
+.bg-secondary  { background-color: var(--color-secondary) !important; }
+.bg-accent     { background-color: var(--color-accent) !important; }
+.bg-text       { background-color: var(--color-text) !important; }
+.bg-theme      { background: var(--theme-bg-gradient) !important; }
+
+.text-primary  { color: var(--color-primary) !important; }
+.text-secondary{ color: var(--color-secondary) !important; }
+.text-accent   { color: var(--color-accent) !important; }
+.text-text     { color: var(--color-text) !important; }
+
+.border-primary { border-color: var(--color-primary) !important; }
+
+.hover\:bg-primary:hover    { background-color: var(--color-primary) !important; }
+.hover\:bg-secondary:hover  { background-color: var(--color-secondary) !important; }
+.hover\:bg-accent:hover     { background-color: var(--color-accent) !important; }
+.hover\:text-primary:hover  { color: var(--color-primary) !important; }
+.hover\:text-secondary:hover{ color: var(--color-secondary) !important; }
+.hover\:text-accent:hover   { color: var(--color-accent) !important; }
+.hover\:text-text:hover     { color: var(--color-text) !important; }
+
+
+.border-primary   { border-color: var(--color-primary) !important; }
+.border-secondary { border-color: var(--color-secondary) !important; }
+.border-accent    { border-color: var(--color-accent) !important; }
+.border-text      { border-color: var(--color-text) !important; }
+
+.hover\:border-primary:hover   { border-color: var(--color-primary) !important; }
+.hover\:border-secondary:hover { border-color: var(--color-secondary) !important; }
+.hover\:border-accent:hover    { border-color: var(--color-accent) !important; }
+.hover\:border-text:hover      { border-color: var(--color-text) !important; }
+
+.focus\:border-primary:focus   { border-color: var(--color-primary) !important; }
+.focus\:border-secondary:focus { border-color: var(--color-secondary) !important; }
+
+/* custom classess banai hai bhai abhi ke liye kyoki tailwind.config ka setup smjh nhi aarha tha baas me change kr denga usse  */

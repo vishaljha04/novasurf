@@ -1,7 +1,6 @@
 import { X, Plus, Globe } from "lucide-react";
 
 export default function TabBar({ tabs, activeTab, onSelect, onClose, onNew }) {
-  // Dynamic tab width based on tab count
   const getTabWidth = () => {
     if (tabs.length > 15) return { min: "50px", max: "70px" };
     if (tabs.length > 10) return { min: "80px", max: "120px" };
@@ -11,7 +10,7 @@ export default function TabBar({ tabs, activeTab, onSelect, onClose, onNew }) {
   const { min, max } = getTabWidth();
 
   return (
-    <div className="flex items-center bg-[#1e1e1e] h-9 px-2 select-none overflow-hidden">
+    <div className="flex items-center bg-[#1e1e1e] h-9 px-2 select-none overflow-hidden bg-secondary">
       <div className="flex-1 flex items-center overflow-x-auto tabbar gap-1">
         {tabs.map((tab, i) => (
           <div
@@ -22,8 +21,8 @@ export default function TabBar({ tabs, activeTab, onSelect, onClose, onNew }) {
               transition-all duration-200 ease-in-out
               ${
                 activeTab === i
-                  ? "bg-[#2e2e2e] text-white px-3 py-2.5 rounded-t-xl shadow-inner"
-                  : "bg-[#1e1e1e] text-gray-400 hover:text-white hover:bg-[#2a2a2a] px-3 py-2 rounded-xl"
+                  ? "bg-primary text-text px-3 py-2.5 rounded-t-xl shadow-inner"
+                  : "bg-secondary text-gray-500 hover:bg-primary hover:text-text px-3 py-2 rounded-xl"
               }
             `}
             style={{
@@ -31,7 +30,7 @@ export default function TabBar({ tabs, activeTab, onSelect, onClose, onNew }) {
               maxWidth: max,
             }}
           >
-            <Globe size={14} className="opacity-70 flex-shrink-0" />
+            <Globe size={12} className="opacity-70 flex-shrink-0" />
 
             <span
               className={`text-xs truncate transition-all duration-300 overflow-hidden
@@ -54,7 +53,7 @@ export default function TabBar({ tabs, activeTab, onSelect, onClose, onNew }) {
                   e.stopPropagation();
                   onClose(i);
                 }}
-                className="ml-2 text-gray-500 hover:text-white opacity-0 group-hover:opacity-100 transition-opacity"
+                className="ml-2 text-text hover:bg-primary opacity-0 group-hover:opacity-100 transition-opacity"
               >
                 <X size={12} />
               </button>
@@ -65,7 +64,7 @@ export default function TabBar({ tabs, activeTab, onSelect, onClose, onNew }) {
         <button
           title="New Tab"
           onClick={onNew}
-          className=" p-2 text-gray-400 hover:text-white hover:bg-black/10 rounded-full transition-colors"
+          className=" p-2 text-text hover:bg-primary rounded-full transition-colors"
         >
           <Plus size={16} />
         </button>

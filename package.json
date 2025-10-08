@@ -7,7 +7,7 @@
   "scripts": {
     "start": "cross-env NODE_ENV=production electron .",
     "dev": "cross-env NODE_ENV=development concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
-    "build": "vite build"
+    "build": "vite build && node scripts/copy-electron.js"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",

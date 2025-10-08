@@ -1,24 +1,37 @@
 import { app, BrowserWindow } from "electron";
 import path from "path";
 import { fileURLToPath } from "url";
-import { dirname, join } from "path";
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = path.dirname(__filename);
 
 function createWindow() {
+
   const win = new BrowserWindow({
     width: 1200,
     height: 800,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
-      contextIsolation: true, 
+      nodeIntegration: false,
+      contextIsolation: true,
+      webviewTag: true,
+      sandbox: false,
     },
   });
+
+  // win.webContents.openDevTools();
+
+  import("electron").then(({ ipcMain }) => {
+    ipcMain.on("load-url", (_e, url) => {
+      console.log("🌐 load-url received:", url);
+      win.loadURL(url);
+    });
+  });
+
   if (process.env.NODE_ENV === "development") {
-    win.loadURL("http://localhost:5173"); // dev mode
+    win.loadURL("http://localhost:5173");
   } else {
-    win.loadFile(path.join(__dirname, "../dist/index.html")); // build mode
+    win.loadFile(path.join(__dirname, "../dist/index.html"));
   }
 }
 

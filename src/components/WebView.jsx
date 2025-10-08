@@ -1,11 +1,24 @@
-import React from 'react'
+import React, { useEffect, useRef } from "react";
 
-const WebView = () => {
+const WebView = ({ url }) => {
+  const webviewRef = useRef(null);
+
+  useEffect(() => {
+    if (webviewRef.current && url) {
+      webviewRef.current.src = url;
+    }
+  }, [url]);
+
   return (
-    <div>
-      WebPage...
-    </div>
-  )
-}
+    <webview
+      ref={webviewRef}
+      style={{
+        width: "100%",
+        height: "100%",
+        border: "none",
+      }}
+    />
+  );
+};
 
-export default WebView
+export default WebView;

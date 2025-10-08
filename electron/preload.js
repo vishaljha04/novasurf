@@ -1,5 +1,6 @@
-// electron/preload.js
-import { contextBridge } from "electron";
+import { contextBridge, ipcRenderer } from "electron";
+
 contextBridge.exposeInMainWorld("electronAPI", {
-  // You can expose custom APIs here later
+  ping: () => ipcRenderer.send("ping-test"),
+  loadURL: (url) => ipcRenderer.send("load-url", url)
 });

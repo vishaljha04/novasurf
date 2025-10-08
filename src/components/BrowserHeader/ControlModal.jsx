@@ -10,6 +10,10 @@ import {
   Bookmark,
   AppWindow,
   Laptop,
+  ArrowBigRight,
+  ArrowRight,
+  ArrowDownCircle,
+  ArrowRightCircle,
 } from "lucide-react";
 import ThemeCustomizer from "./ThemeCutomizer";
 const ControlModal = ({
@@ -34,22 +38,22 @@ const ControlModal = ({
       ></div>
 
       {/* Modal */}
-      <div className="absolute top-0 right-0 bg-[#2a2a2a] text-gray-200 rounded-xl shadow-2xl w-56  animate-fadeIn">
-        <div className="flex justify-between items-center px-3 py-2 border-b border-gray-700">
-          <div className="bg-blue-100 rounded-2xl px-2 text-black pb-1 hover:bg-blue-300 hover:text-white">
-            <span className="text-sm font-medium ">Customize and Control</span>
+      <div className="absolute top-0 right-0 bg-primary text-text rounded-xl shadow-2xl w-46 md:w-56 lg:w-66 animate-fadeIn">
+        <div className="flex justify-between items-center px-3 py-2 border-b border-gray-700 gap-1">
+          <div className="bg-primary rounded-2xl px-2 text-text pb-1 hover:bg-secondary">
+            <span className=" font-medium text-xs md:text-sm">Customize and Control</span>
           </div>
           <button
             onClick={() => {
               setShowCustomModal(!showCustomModal);
             }}
-            className="text-gray-400 hover:text-white transition"
+            className="text-text hover:bg-secondary p-2 rounded-full transition "
           >
-            <X size={16} />
+            <X size={15} />
           </button>
         </div>
 
-        <div className="flex flex-col py-2">
+        <div className="flex flex-col py-2 ">
           <MenuItem
             icon={<Plus size={16} />}
             label="New Tab"
@@ -75,14 +79,14 @@ const ControlModal = ({
             label="Downloads"
             onClick={onDownloads}
           />
-          <MenuItem
+          {/* <MenuItem
             icon={<Palette size={16} />}
             label="Themes"
             onClick={() => setOpenTheme(!openTheme)}
           />
-          <div className="absolute top-58 right-56">
+          <div className="absolute top-58 right-56 w-full h-full">
             {openTheme && <ThemeCustomizer />}
-          </div>
+          </div> */}
           <MenuItem
             icon={<Laptop size={16} />}
             label="Screenshot"
@@ -107,10 +111,12 @@ const ControlModal = ({
 const MenuItem = ({ icon, label, onClick }) => (
   <button
     onClick={onClick}
-    className="flex items-center gap-3 px-3 py-2 text-sm hover:bg-[#3a3a3a] transition-colors w-full text-left"
+    className="flex items-center gap-3 px-3 py-2 hover:bg-secondary transition-colors w-full text-left text-xs md:text-sm"
   >
     {icon}
-    <span>{label}</span>
+    <div className="flex items-center justify-between w-full text-xs md:text-sm">
+      <span>{label}</span> <span><ArrowRightCircle size={14}/></span>
+    </div>
   </button>
 );
 

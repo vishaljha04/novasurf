@@ -1,63 +1,67 @@
-import { useContext } from "react";
-import { ThemeContext } from "../../context/ThemeContext";
-
-export default function ThemeCustomizer() {
-  const { theme, setTheme, accent, setAccent } = useContext(ThemeContext);
-
-  const colors = [
-    "#2563eb", // blue
-    "#16a34a", // green
-    "#dc2626", // red
-    "#9333ea", // purple
-    "#0891b2", // cyan
-    "#eab308", // yellow
-  ];
-
-  const modes = ["light", "dark", "system"];
+import { Check, Sun, Moon } from "lucide-react";
+import { useTheme } from "../../context/ThemeContext";
+export default function ThemeCustomizer(showPallete, setShowPallete) {
+  const { mode, toggleMode, selectedPalette, changePalette, activeSet } =
+    useTheme();
 
   return (
-    <div className="p-4 bg-gray-100 dark:bg-neutral-800 rounded-lg w-72 border dark:border-neutral-700 space-y-4">
-      <h2 className="text-base font-semibold dark:text-white">Appearance</h2>
+    <div className=" bg-primary flex items-center justify-center p-5 rounded-xl">
+      <div className="w-full max-w-md bg-secondary rounded-lg shadow-2xl">
+        <div className="flex items-center justify-between p-2 border-b border-gray-700">
+          <h2 className="text-text text-sm font-medium hover:bg-primary transition-all ease-in px-2 py-1 rounded-2xl">
+            Customise
+          </h2>
+        </div>
 
-      <div className="flex justify-around">
-        {modes.map((m) => (
-          <button
-            key={m}
-            onClick={() => setTheme(m === "system" ? getSystemTheme() : m)}
-            className={`px-3 py-1 rounded-md capitalize font-medium ${
-              theme === m
-                ? "bg-accent text-white"
-                : "bg-gray-200 dark:bg-neutral-700 text-gray-800 dark:text-gray-200"
-            }`}
-          >
-            {m}
-          </button>
-        ))}
-      </div>
+        <div className="p-6">
+          <div className="mb-3">
+            <h3 className="text-text text-sm font-medium mb-3 ml-2">
+              Appearance
+            </h3>
 
-      <div>
-        <p className="text-sm font-medium mb-2 dark:text-gray-300">
-          Color palette
-        </p>
-        <div className="grid grid-cols-6 gap-2">
-          {colors.map((c) => (
-            <button
-              key={c}
-              onClick={() => setAccent(c)}
-              className={`w-8 h-8 rounded-full border-2 transition ${
-                accent === c ? "border-accent scale-110" : "border-transparent"
-              }`}
-              style={{ backgroundColor: c }}
-            />
-          ))}
+            <div className="flex gap-2 mb-4 border rounded-3xl p-1 bg-primary">
+              <button
+                onClick={() => toggleMode()}
+                className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full transition-all ${
+                  mode === "light"
+                    ? "bg-primary text-text"
+                    : "bg-primary text-gray-300 hover:bg-secondary"
+                }`}
+              >
+                {mode === "light" ? <Sun size={14} /> : <Moon size={14} />}
+                <span className="text-xs capitalize">{mode}</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-4 gap-4 mb-6">
+              {activeSet.map((palette, index) => (
+                <button
+                  key={index}
+                  onClick={() => changePalette(index)}
+                  className="relative aspect-square rounded-full overflow-hidden transition-transform hover:scale-105"
+                  style={{
+                    background: `conic-gradient(from 0deg, ${palette[0]} 0deg 90deg,
+                      ${palette[1]} 90deg 180deg,
+                       ${palette[2]} 180deg 270deg,
+                        ${palette[3]} 270deg 360deg)`,
+                  }}
+                >
+                  {selectedPalette === index && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/70 ">
+                      <Check size={20} className="text-white" />
+                    </div>
+                  )}
+                  {index === 0 && (
+                    <div className="text-black text-xs px-2 py-0.5 rounded">
+                      Default
+                    </div>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>
   );
-}
-
-function getSystemTheme() {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
 }

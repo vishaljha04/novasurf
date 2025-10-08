@@ -1,16 +1,20 @@
-import React from "react";
+import { Palette } from "lucide-react";
+import React, { useState } from "react";
+import ThemeCustomizer from "./BrowserHeader/ThemeCutomizer";
+import { useTheme } from "../context/ThemeContext";
 
 export default function NewTab({ onSearch }) {
   const [query, setQuery] = React.useState("");
   const [time, setTime] = React.useState(new Date());
-
+  const [showPallete, setShowPallete] = useState(false);
+  const { palette } = useTheme();
+  const [primary, secondary, accent, text] = palette;
   // === centralized color scheme (easy theming) ===
   const theme = {
-    background: "from-slate-900 via-slate-950 to-black",
-    card: "bg-white/5 backdrop-blur-xl border border-white/10",
-    accent: "from-blue-500 to-purple-500",
-    textPrimary: "text-white",
-    textSecondary: "text-gray-400",
+    card: "bg-primary backdrop-blur-xl border ",
+    accent: "bg-accent",
+    textPrimary: "text-text",
+    textSecondary: "text-text",
   };
 
   // === live clock ===
@@ -51,13 +55,43 @@ export default function NewTab({ onSearch }) {
 
   return (
     <div
-      className={`min-h-screen w-full flex flex-col items-center justify-center bg-gradient-to-br ${theme.background} ${theme.textPrimary} px-4 transition-colors`}
+      className={`min-h-screen w-full flex flex-col items-center justify-center bg-gradient-to-br px-4 transition-colors overflow-hidden bg-theme `}
+      // style={{ background: secondary, color: text }}
     >
+      {showPallete && (
+        <div
+          className="fixed inset-0 "
+          onClick={() => {
+            setShowPallete(false);
+          }}
+        ></div>
+      )}
+      {showPallete && (
+        <div className="fixed sm:absolute sm:top-[5.61rem] sm:right-0 sm:w-1/3 w-full bottom-0 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none  z-20 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ">
+          <ThemeCustomizer
+            setShowPallete={setShowPallete}
+            showPallete={showPallete}
+          />
+        </div>
+      )}
+      <button
+        onClick={() => setShowPallete(!showPallete)}
+        className="absolute bottom-5 right-5 hover:bg-primary  p-3 rounded-full cursor-pointer z-20 text-text"
+      >
+        <Palette size={16} />
+      </button>
       {/* ———Content Wrapper——— */}
-      <div className="flex flex-col items-center space-y-12 w-full max-w-4xl">
+      <div
+        className={`flex flex-col items-center space-y-12 w-full max-w-4xl transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] 
+        transform ${
+          showPallete
+            ? "sm:translate-x-[-15rem] sm:scale-95 opacity-90"
+            : "sm:translate-x-0 sm:scale-100 opacity-100"
+        }`}
+      >
         {/* Clock and Greeting */}
         <div className="text-center space-y-2">
-          <h1 className="text-6xl font-semibold bg-gradient-to-r from-blue-400 to-purple-400 text-transparent bg-clip-text">
+          <h1 className="text-6xl font-semibold bg-gradient-to-r bg-accent text-transparent bg-clip-text">
             {formatTime()}
           </h1>
           <p className="text-lg font-light">{getGreeting()}</p>
@@ -72,20 +106,14 @@ export default function NewTab({ onSearch }) {
           <input
             type="text"
             placeholder="Search or enter address"
-            className="flex-1 px-6 py-3 bg-transparent text-white placeholder-gray-400 outline-none"
+            className="flex-1 px-6 py-3 bg-transparent text-text placeholder-gray-400 outline-none"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <button
-            type="submit"
-            className="px-6 py-3 font-semibold bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white transition-all duration-300"
-          >
-            →
-          </button>
         </form>
 
         {/* Quick links */}
-        <div className="flex flex-wrap justify-center gap-8 mt-4">
+        <div className="flex flex-wrap justify-center gap-8 mt-2">
           {quickLinks.map((link) => (
             <a
               key={link.url}
@@ -94,7 +122,7 @@ export default function NewTab({ onSearch }) {
               rel="noreferrer"
               className="group flex flex-col items-center space-y-2"
             >
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 text-2xl shadow-md transition-all group-hover:scale-110 group-hover:shadow-lg">
+              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br bg-accent text-2xl shadow-md transition-all group-hover:scale-110 group-hover:shadow-lg">
                 {link.icon}
               </div>
               <span
