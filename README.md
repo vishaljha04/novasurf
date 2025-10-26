@@ -63,7 +63,7 @@ npm start
 
 ## 📌 Contributing
 
-Feel free to fork this repo, submit PRs, or open issues for improvements. Contributions to add features like **drag & drop tabs**, **session restore**, or **download manager** are welcome!
+Feel free to fork this repo, submit PRs, or open issues for improvements. Contributions to add features like **drag & drop tabs**, **session restore**, or **download manager** are welcome!!
 
 ---
 
